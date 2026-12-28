@@ -1,0 +1,72 @@
+name: Hugo Pages
+
+on:
+  workflow_call:
+    inputs:
+      hugo_version:
+        required: false
+        type: string
+        default: '0.173.2'
+      hugo_args:
+        required: false
+        type: string
+        default: '--gc --destination public'
+      link_check:
+        required: false
+        type: boolean
+        default: true
+      link_check_allow:
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Setup Hugo
+        uses: peaceiris/actions-hugo@v3
+        with:
+          hugo-version: ${{ inputs.hugo_version }}
+          extended: true
+      - name: Build site
+        run: hugo ${{ inputs.hugo_args }}
+      - name: Check internal links
+        if: ${{ inputs.link_check }}
+        env:
+          ALLOW: ${{ inputs.link_check_allow }}
+        run: |
+          if [ ! -f tools/check-links.py ]; then
+            echo "tools/check-links.py not found; skipping link check"
+            exit 0
+          fi
+          args=()
+          for p in $ALLOW; do args+=(--allow "$p"); done
+          python3 tools/check-links.py --root public "${args[@]}"
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
