@@ -144,6 +144,11 @@ dig +short <subdomain>
 
 It should resolve to GitHub Pages IPs (`185.199.108.153`–`.111.153`).
 
+**Record precedence:** an explicit DNS record always wins over the wildcard.
+Existing subdomains such as `blog.tacoda.dev` keep their current records
+(and their current host, e.g. Medium); the wildcard only covers subdomains
+with no explicit record. Do not change existing subdomain records.
+
 ## 7. GitHub Pages settings
 
 In the repo (UI: Settings → Pages) or API:
