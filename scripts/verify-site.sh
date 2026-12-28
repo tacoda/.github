@@ -92,15 +92,18 @@ else
   bad "latest main workflow run status='$run_status' conclusion='$run_concl'"
 fi
 
-# 8. hub redirect (warning only; step 10 happens after this check)
+# 8. hub path reaches the new subdomain (GitHub Pages auto-redirect or static redirect)
 hub_body=$(mktemp)
-hub_code=$(curl -sS -o "$hub_body" -w '%{http_code}' --max-time 20 "https://www.tacoda.dev/$REPO/" 2>/dev/null || true)
+hub_headers=$(mktemp)
+hub_code=$(curl -sS -o "$hub_body" -D "$hub_headers" -w '%{http_code}' --max-time 20 "https://www.tacoda.dev/$REPO/" 2>/dev/null || true)
 if [[ "$hub_code" == "200" ]] && grep -q "$DOMAIN" "$hub_body"; then
-  ok "hub redirect https://www.tacoda.dev/$REPO/ mentions $DOMAIN"
+  ok "hub path https://www.tacoda.dev/$REPO/ serves redirect to $DOMAIN"
+elif [[ "$hub_code" =~ ^30[18]$ ]] && grep -qi "^location:.*$DOMAIN" "$hub_headers"; then
+  ok "hub path https://www.tacoda.dev/$REPO/ redirects to $DOMAIN ($hub_code)"
 else
-  warn "hub redirect not verified at https://www.tacoda.dev/$REPO/ (expected after the hub update)"
+  warn "hub path https://www.tacoda.dev/$REPO/ does not redirect to $DOMAIN yet (code '$hub_code')"
 fi
-rm -f "$hub_body"
+rm -f "$hub_body" "$hub_headers"
 
 # 9. old branch retirement (warning only)
 if gh api "repos/$OWNER/$REPO/branches/gh-pages" >/dev/null 2>&1; then

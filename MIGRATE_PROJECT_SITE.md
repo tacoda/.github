@@ -128,7 +128,7 @@ hugo server
 
 ## 6. DNS
 
-Add once at the DNS provider (not currently present):
+Configured once at the DNS provider (wildcard now exists; add an exact record instead if a zone has no wildcard):
 
 ```
 *.tacoda.dev.  CNAME  tacoda.github.io.
@@ -170,7 +170,7 @@ gh api -X PUT repos/tacoda/<repo>/pages -f build_type=workflow
 gh api -X PUT repos/tacoda/<repo>/pages -f cname=<subdomain>
 
 # once the certificate is approved, enforce HTTPS
-gh api -X PUT repos/tacoda/<repo>/pages -f https_enforced=true
+gh api -X PUT repos/tacoda/<repo>/pages -F https_enforced=true   # -F for boolean
 ```
 
 Check:
@@ -214,35 +214,28 @@ Also spot-check key pages and old URLs with `curl -I`.
 
 ## 10. Update the hub (`tacoda.github.io`)
 
-1. Add a redirect for the old path:
+1. GitHub Pages normally redirects `https://www.tacoda.dev/<repo>/` to the new
+   subdomain automatically once the project custom domain is set. Verify:
 
-   `static/<repo>/index.html`:
-
-   ```html
-   <!doctype html>
-   <html lang="en">
-     <head>
-       <meta charset="utf-8">
-       <meta http-equiv="refresh" content="0; url=https://<subdomain>/">
-       <link rel="canonical" href="https://<subdomain>/">
-       <title>Redirecting…</title>
-     </head>
-     <body><a href="https://<subdomain>/">Continue to <subdomain></a></body>
-   </html>
+   ```sh
+   curl -sI https://www.tacoda.dev/<repo>/ | grep -iE '^(HTTP|location)'
    ```
 
+   Only if it does not redirect, add `static/<repo>/index.html` with a meta
+   refresh to `https://<subdomain>/`.
 2. Update the project card link in `assets/home.html` to `https://<subdomain>/`.
-3. Remove `<repo>` from the hub workflow's `link_check_allow` list if present.
-4. Build + link-check, merge the hub change, verify
-   `curl -sI https://www.tacoda.dev/<repo>/` returns 200 and points to the new
-   site.
+3. Update any static `href="/<repo>/"` links in hub content to the full
+   `https://<subdomain>/` URL so they are external links.
+4. Remove `<repo>` from the hub workflow's `link_check_allow` list and the
+   check-links command in `README.md` if present.
+5. Build + link-check, merge the hub change.
 
 ## 11. Retire old setup
 
+- Tag the old site tip: `git tag pre-hugo origin/gh-pages && git push origin pre-hugo`.
 - Delete the old `gh-pages` branch: `git push origin --delete gh-pages`.
 - Remove any legacy Pages branch configuration.
 - Update the migration status table in this file.
-- Keep the `pre-hugo` tag.
 
 ## 12. Rollback
 
@@ -258,7 +251,7 @@ Until step 9 passes:
 
 | Project | Subdomain | Status |
 |---|---|---|
-| keystone | keystone.tacoda.dev | next (pilot) |
+| keystone | keystone.tacoda.dev | done (pilot, 2026-12-28) |
 | open-refinery | open-refinery.tacoda.dev | pending |
 | sigma | sigma.tacoda.dev | pending |
 | kiln | kiln.tacoda.dev | pending |
