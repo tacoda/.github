@@ -39,3 +39,15 @@ Inputs: `hugo_version` (default `0.173.2`), `hugo_args` (default
 
 Requirements: a `go.mod` at the repo root (Hugo Modules), and Pages source set
 to GitHub Actions with a custom domain if needed.
+
+## Project site migration
+
+See [`MIGRATE_PROJECT_SITE.md`](MIGRATE_PROJECT_SITE.md) for the standard
+procedure to move a project site to Hugo, its own subdomain, CNAME, Pages
+settings, and tests.
+
+After deploying a migrated project, run:
+
+```sh
+./scripts/verify-site.sh <repo> <subdomain>
+```
