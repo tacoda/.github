@@ -252,7 +252,7 @@ Until step 9 passes:
 | Project | Subdomain | Status |
 |---|---|---|
 | keystone | keystone.tacoda.dev | done (pilot, 2026-12-28) |
-| open-refinery | open-refinery.tacoda.dev | pending |
+| open-refinery | open-refinery.tacoda.dev | done (2026-12-28) |
 | sigma | sigma.tacoda.dev | pending |
 | kiln | kiln.tacoda.dev | pending |
 | ghola | ghola.tacoda.dev | pending |
