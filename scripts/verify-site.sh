@@ -84,8 +84,8 @@ else
 fi
 
 # 7. latest workflow run on main
-run_status=$(gh run list -R "$OWNER/$REPO" --branch main --limit 1 --json status --jq '.[0].status // ""' 2>/dev/null || true)
-run_concl=$(gh run list -R "$OWNER/$REPO" --branch main --limit 1 --json conclusion --jq '.[0].conclusion // ""' 2>/dev/null || true)
+run_status=$(gh run list -R "$OWNER/$REPO" --workflow pages.yml --branch main --limit 1 --json status --jq '.[0].status // ""' 2>/dev/null || true)
+run_concl=$(gh run list -R "$OWNER/$REPO" --workflow pages.yml --branch main --limit 1 --json conclusion --jq '.[0].conclusion // ""' 2>/dev/null || true)
 if [[ "$run_status" == "completed" && "$run_concl" == "success" ]]; then
   ok "latest main workflow run succeeded"
 else
