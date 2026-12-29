@@ -261,7 +261,7 @@ Until step 9 passes:
 | kiln | kiln.tacoda.dev | done (2026-12-29) |
 | ghola | ghola.tacoda.dev | done (2026-12-29) |
 | gauge | gauge.tacoda.dev | done (2026-12-29) |
-| harbor | harbor.tacoda.dev | pending |
+| harbor | harbor.tacoda.dev | done (2026-12-29) |
 | caml | caml.tacoda.dev | pending |
 | otto | otto.tacoda.dev | pending |
 | reins | reins.tacoda.dev | pending |
