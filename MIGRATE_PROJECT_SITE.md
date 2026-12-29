@@ -263,6 +263,6 @@ Until step 9 passes:
 | gauge | gauge.tacoda.dev | done (2026-12-29) |
 | harbor | harbor.tacoda.dev | done (2026-12-29) |
 | caml | caml.tacoda.dev | done (2026-12-29) |
-| otto | otto.tacoda.dev | pending |
+| otto | otto.tacoda.dev | done (2026-12-29) |
 | reins | reins.tacoda.dev | pending |
 | moonlighting | moonlighting.tacoda.dev | pending |
