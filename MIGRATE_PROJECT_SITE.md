@@ -80,6 +80,10 @@ hugo mod get github.com/tacoda/tacoda-hugo-theme@vX.Y.Z
 
 Commit `go.mod` and `go.sum`.
 
+If the repo already has a Go module and the Hugo build drags in its whole
+dependency graph, vendor the theme with `hugo mod vendor` and commit `_vendor/`
+(used for sigma, where CI otherwise failed downloading unrelated Go modules).
+
 Copy `tools/check-links.py` from `tacoda.github.io` (it is written to scan
 `public/` with `--root public`).
 
@@ -253,7 +257,7 @@ Until step 9 passes:
 |---|---|---|
 | keystone | keystone.tacoda.dev | done (pilot, 2026-12-28) |
 | open-refinery | open-refinery.tacoda.dev | done (2026-12-28) |
-| sigma | sigma.tacoda.dev | pending |
+| sigma | sigma.tacoda.dev | done (2026-12-28) |
 | kiln | kiln.tacoda.dev | pending |
 | ghola | ghola.tacoda.dev | pending |
 | gauge | gauge.tacoda.dev | pending |
