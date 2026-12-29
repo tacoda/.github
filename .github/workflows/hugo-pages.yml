@@ -10,7 +10,11 @@ on:
       hugo_args:
         required: false
         type: string
-        default: '--gc --destination public'
+        default: '--gc'
+      output_dir:
+        required: false
+        type: string
+        default: 'public'
       link_check:
         required: false
         type: boolean
@@ -40,7 +44,7 @@ jobs:
           hugo-version: ${{ inputs.hugo_version }}
           extended: true
       - name: Build site
-        run: hugo ${{ inputs.hugo_args }}
+        run: hugo ${{ inputs.hugo_args }} --destination ${{ inputs.output_dir }}
       - name: Check internal links
         if: ${{ inputs.link_check }}
         env:
@@ -52,12 +56,12 @@ jobs:
           fi
           args=()
           for p in $ALLOW; do args+=(--allow "$p"); done
-          python3 tools/check-links.py --root public "${args[@]}"
+          python3 tools/check-links.py --root ${{ inputs.output_dir }} "${args[@]}"
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:
-          path: public
+          path: ${{ inputs.output_dir }}
 
   deploy:
     if: github.event_name != 'pull_request'
