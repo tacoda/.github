@@ -265,4 +265,4 @@ Until step 9 passes:
 | caml | caml.tacoda.dev | done (2026-12-29) |
 | otto | otto.tacoda.dev | done (2026-12-29) |
 | reins | reins.tacoda.dev | done (2026-12-29) |
-| moonlighting | moonlighting.tacoda.dev | pending |
+| moonlighting | moonlighting.tacoda.dev | done (2026-12-29) |
