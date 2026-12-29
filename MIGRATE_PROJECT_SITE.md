@@ -259,7 +259,7 @@ Until step 9 passes:
 | open-refinery | open-refinery.tacoda.dev | done (2026-12-28) |
 | sigma | sigma.tacoda.dev | done (2026-12-28) |
 | kiln | kiln.tacoda.dev | done (2026-12-29) |
-| ghola | ghola.tacoda.dev | pending |
+| ghola | ghola.tacoda.dev | done (2026-12-29) |
 | gauge | gauge.tacoda.dev | pending |
 | harbor | harbor.tacoda.dev | pending |
 | caml | caml.tacoda.dev | pending |
