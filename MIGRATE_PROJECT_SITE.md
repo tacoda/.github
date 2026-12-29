@@ -258,7 +258,7 @@ Until step 9 passes:
 | keystone | keystone.tacoda.dev | done (pilot, 2026-12-28) |
 | open-refinery | open-refinery.tacoda.dev | done (2026-12-28) |
 | sigma | sigma.tacoda.dev | done (2026-12-28) |
-| kiln | kiln.tacoda.dev | pending |
+| kiln | kiln.tacoda.dev | done (2026-12-29) |
 | ghola | ghola.tacoda.dev | pending |
 | gauge | gauge.tacoda.dev | pending |
 | harbor | harbor.tacoda.dev | pending |
