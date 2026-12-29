@@ -260,7 +260,7 @@ Until step 9 passes:
 | sigma | sigma.tacoda.dev | done (2026-12-28) |
 | kiln | kiln.tacoda.dev | done (2026-12-29) |
 | ghola | ghola.tacoda.dev | done (2026-12-29) |
-| gauge | gauge.tacoda.dev | pending |
+| gauge | gauge.tacoda.dev | done (2026-12-29) |
 | harbor | harbor.tacoda.dev | pending |
 | caml | caml.tacoda.dev | pending |
 | otto | otto.tacoda.dev | pending |
